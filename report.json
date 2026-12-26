@@ -1,0 +1,135 @@
+{
+ "version": "5.4.10",
+ "files": 9856,
+ "core": 9842,
+ "sec": 0.2,
+ "findings": [
+  {
+   "id": "htaccess",
+   "level": "high",
+   "area": "files",
+   "path": ".htaccess",
+   "what": "Посетители из поиска уходят на чужой сайт, строки 176 и 177",
+   "fix": "cut"
+  },
+  {
+   "id": "ini",
+   "level": "high",
+   "area": "files",
+   "path": ".user.ini",
+   "what": "Перед каждой страницей запускается посторонний файл",
+   "fix": "quarantine"
+  },
+  {
+   "id": "extra",
+   "level": "mid",
+   "area": "files",
+   "path": "administrator/components/com_config/cache-helper.php",
+   "what": "Лишний файл среди файлов ядра",
+   "fix": "quarantine"
+  },
+  {
+   "id": "deface",
+   "level": "high",
+   "area": "files",
+   "path": "hacked.html",
+   "what": "Страница с подписью взломщика",
+   "fix": "quarantine"
+  },
+  {
+   "id": "php-upload",
+   "level": "high",
+   "area": "files",
+   "path": "images/banners/thumb.php",
+   "what": "PHP в папке картинок, где его быть не должно",
+   "fix": "quarantine"
+  },
+  {
+   "id": "php-image",
+   "level": "high",
+   "area": "files",
+   "path": "images/icons/logo.ico",
+   "what": "Внутри картинки спрятан PHP",
+   "fix": "quarantine"
+  },
+  {
+   "id": "php-upload",
+   "level": "high",
+   "area": "files",
+   "path": "images/okna/foto.jpg.php",
+   "what": "PHP под видом фотографии в папке картинок",
+   "fix": "quarantine"
+  },
+  {
+   "id": "changed",
+   "level": "high",
+   "area": "files",
+   "path": "libraries/src/Application/SiteApplication.php",
+   "what": "Файл ядра изменён: код запускается из строки, строка 906",
+   "fix": "restore"
+  },
+  {
+   "id": "remote",
+   "level": "mid",
+   "area": "files",
+   "path": "templates/uchebny/index.php",
+   "what": "При каждом открытии страницы сервер ждёт чужой сайт, строка 3",
+   "fix": "cut",
+   "slow": true
+  },
+  {
+   "id": "missing",
+   "level": "low",
+   "area": "files",
+   "path": "components/com_content/src/View/Category/HtmlView.php",
+   "what": "Файла ядра нет на месте",
+   "fix": "restore"
+  },
+  {
+   "id": "admin",
+   "level": "high",
+   "area": "base",
+   "path": "Пользователь support_wp",
+   "what": "Главный администратор, которого владелец не называл, создан 14.11.2026",
+   "fix": "row"
+  },
+  {
+   "id": "hidden-link",
+   "level": "mid",
+   "area": "base",
+   "path": "Статья «Доставка»",
+   "what": "Спрятаны ссылки на чужой сайт chuzhoy.example",
+   "fix": "snippet"
+  },
+  {
+   "id": "script",
+   "level": "high",
+   "area": "base",
+   "path": "Модуль «Баннер в подвале»",
+   "what": "Загружает скрипт с чужого сайта chuzhoy.example",
+   "fix": "snippet",
+   "slow": true
+  },
+  {
+   "id": "task",
+   "level": "high",
+   "area": "base",
+   "path": "Задание «cache refresh»",
+   "what": "Планировщик запускает задание, которого нет в Joomla",
+   "fix": "row"
+  }
+ ],
+ "way": {
+  "at": 1794625934000,
+  "file": "images/okna/foto.jpg.php",
+  "before": 9,
+  "form": "/index.php?option=com_uchform&task=upload"
+ },
+ "unverified": [
+  "templates/uchebny"
+ ],
+ "after": {
+  "files": 9851,
+  "findings": []
+ }
+}
